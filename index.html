@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50 Editable Meme & Aesthetic Boxes - Download PNG</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    body {
+        margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: radial-gradient(transparent 1px,rgb(192, 88, 244) 1px); 
+    background-size: 2rem 2rem;
+      /* text-align: center; */
+      padding: 0px;
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #222;
+    }
+    .editable-box {
+      width: 90vmin;
+      height: 70vmin;
+      margin: 35px auto;
+      border: 4px solid #1b2dfd;
+      border-top-left-radius: 25%;
+      border-bottom-right-radius: 25%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: cursive;
+      overflow: hidden;
+    }
+    .emoji { font-size: 10vw; }
+    .note { font-size: 14px; margin-bottom: 10px; font-weight: bold; }
+    .author { margin-top: 20px; font-size: 14px; }
+    button {
+      padding: 8px 20px;
+      margin-top: 10px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background: #0056b3; }
+
+    /* Grid of boxes */
+    #container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h4, h3{
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        color: white;
+        text-shadow: 2px 2px rgb(33, 30, 208);
+        text-align: center;
+    }
+    .nav{
+        background-color: rgb(27, 41, 18);
+        height: 8vmax;
+        /* padding-top: 1vh; */
+        align-items: end;
+        color: white;
+        font-size: 4vw;
+        padding-top: 2vmin;
+        padding-left: 5vw;
+    }
+  </style>
+</head>
+<body>
+    <div class="nav">[-----]</div>
+  <h3>--All Things(Text, Emojis) Are Editable Here You Can Use For Status,Memes And For Many More</h3>
+  <h4>Let's try......</h4>
+
+  <div id="container"></div>
+
+  <script>
+    const gradients = [
+      "radial-gradient(circle, #00c6ff, #0072ff)",
+      "radial-gradient(circle, #ff9a9e, #fad0c4)",
+      "radial-gradient(circle, #a1c4fd, #c2e9fb)",
+      "radial-gradient(circle, #fbc2eb, #a6c1ee)",
+      "radial-gradient(circle, #fc5c7d, #6a82fb)",
+      "radial-gradient(circle, #89f7fe, #66a6ff)",
+      "radial-gradient(circle, #f6d365, #fda085)",
+      "radial-gradient(circle, #84fab0, #8fd3f4)",
+      "radial-gradient(circle, #fccb90, #d57eeb)",
+      "radial-gradient(circle, #a18cd1, #fbc2eb)",
+      "radial-gradient(circle, #ffecd2, #fcb69f)",
+      "radial-gradient(circle, #a1ffce, #faffd1)",
+      "radial-gradient(circle, #fddb92, #d1fdff)",
+      "radial-gradient(circle, #9890e3, #b1f4cf)",
+      "radial-gradient(circle, #cfd9df, #e2ebf0)",
+      "radial-gradient(circle, #d4fc79, #96e6a1)",
+      "radial-gradient(circle, #fff1eb, #ace0f9)",
+      "radial-gradient(circle, #ffafbd, #ffc3a0)",
+      "radial-gradient(circle, #2193b0, #6dd5ed)",
+      "radial-gradient(circle, #cc2b5e, #753a88)",
+      "radial-gradient(circle, #42275a, #734b6d)",
+      "radial-gradient(circle, #bdc3c7, #2c3e50)",
+      "radial-gradient(circle, #ff9966, #ff5e62)",
+      "radial-gradient(circle, #7f00ff, #e100ff)",
+      "radial-gradient(circle, #56ccf2, #2f80ed)",
+      "radial-gradient(circle, #a8ff78, #78ffd6)",
+      "radial-gradient(circle, #ff5858, #f09819)",
+      "radial-gradient(circle, #c6ffdd, #fbd786, #f7797d)",
+      "radial-gradient(circle, #4facfe, #00f2fe)",
+      "radial-gradient(circle, #43e97b, #38f9d7)",
+      "radial-gradient(circle, #fa709a, #fee140)",
+      "radial-gradient(circle, #30cfd0, #330867)",
+      "radial-gradient(circle, #b2fefa, #0ed2f7)",
+      "radial-gradient(circle, #accbee, #e7f0fd)",
+      "radial-gradient(circle, #a8c0ff, #3f2b96)",
+      "radial-gradient(circle, #ee9ca7, #ffdde1)",
+      "radial-gradient(circle, #74ebd5, #acb6e5)",
+      "radial-gradient(circle, #fdfcfb, #e2d1c3)",
+      "radial-gradient(circle, #833ab4, #fd1d1d, #fcb045)",
+      "radial-gradient(circle, #43cea2, #185a9d)",
+      "radial-gradient(circle, #ffecd2, #fcb69f)",
+      "radial-gradient(circle, #a1c4fd, #c2e9fb)",
+      "radial-gradient(circle, #1e3c72, #2a5298)",
+      "radial-gradient(circle, #8360c3, #2ebf91)",
+      "radial-gradient(circle, #ff5f6d, #ffc371)",
+      "radial-gradient(circle, #fddb92, #d1fdff)",
+      "radial-gradient(circle, #bdc3c7, #2c3e50)",
+      "radial-gradient(circle, #fc466b, #3f5efb)",
+      "radial-gradient(circle, #1f4037, #99f2c8)",
+      "radial-gradient(circle, #001510, #00bf8f, #007a5e)"
+    ];
+
+    const emojis = [
+      "😂", "🔥", "💀", "💡", "🌈", "😎", "🐸", "🌸", "😜", "🧠",
+      "🫠", "😹", "🤖", "🥺", "🙈", "🍕", "☕", "🎧", "🌅", "🌊",
+      "🌍", "🍃", "💫", "🎨", "📸", "💭", "💋", "🎉", "🥶", "😇",
+      "🧃", "🐼", "🦋", "👻", "🎮", "🎬", "💻", "🍩", "🚀", "❤️",
+      "🐶", "🌻", "🎵", "⚡", "😴", "🦄", "🍫", "👀", "🤩", "🏝️"
+    ];
+
+    const themes = [
+      "Meme Mode", "Hot Vibes", "No Chill Zone", "Bright Ideas", "Rainbow Joy",
+      "Cool Dude", "Frog Life", "Spring Bloom", "Cheeky Mood", "Brain Fuel",
+      "Melting Moment", "LOL Factory", "Tech Bot", "Soft Eyes", "Peek-a-Boo",
+      "Pizza Time", "Morning Coffee", "Music Flow", "Sunrise Vibes", "Ocean Feel",
+      "Global Energy", "Nature Calm", "Dreamy Mood", "Art Attack", "Selfie Mood",
+      "Deep Thought", "Love Punch", "Party Fever", "Winter Cool", "Angel Energy",
+      "Juice Splash", "Cute Panda", "Butterfly Bloom", "Spooky Mode", "Gamer Zone",
+      "Movie Buff", "Code Life", "Sweet Treat", "Galaxy Launch", "Heartful Mood",
+      "Puppy Love", "Flower Power", "Beat Drop", "Thunder Shock", "Sleepy Vibe",
+      "Unicorn Dream", "Chocolate Crave", "Eye Catcher", "Star Shine", "Beach Feel"
+    ];
+
+    const container = document.getElementById("container");
+
+    for (let i = 0; i < 50; i++) {
+      const box = document.createElement("div");
+      box.id = "box" + (i + 1);
+      box.className = "editable-box";
+      box.style.background = gradients[i % gradients.length];
+      box.setAttribute("contenteditable", "true");
+      box.innerHTML = `
+        <div class="emoji">${emojis[i % emojis.length]}</div>
+        <div class="note">${themes[i]}</div>
+        <div class="text">Type your meme or message here...</div>
+        <div class="author">-- By You</div>
+      `;
+      const btn = document.createElement("button");
+      btn.textContent = `Download PNG`;
+      btn.onclick = () => downloadBox(box.id);
+      container.appendChild(box);
+      container.appendChild(btn);
+    }
+
+    function downloadBox(id) {
+      const box = document.getElementById(id);
+      html2canvas(box, { backgroundColor: "#ffffff", scale: 2 }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = `${id}.png`;
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>
